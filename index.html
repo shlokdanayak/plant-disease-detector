@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🌿 Plant Detection</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- TensorFlow -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<button id="toggleTheme" class="theme-btn">🌙</button>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>🌿 Plant Disease Detector</h1>
+    <p>AI-powered plant identification & health analysis</p>
+  </section>
+
+  <!-- CARD -->
+  <main class="card">
+
+    <div class="upload-section">
+      <label class="upload-label">
+        📸 Upload Plant Image
+        <input type="file" id="imageInput" accept="image/*">
+      </label>
+
+      <img id="preview" class="preview" style="display:none;">
+
+      <!-- ✅ 1. UPDATED BUTTON TEXT -->
+      <button id="detectBtn" disabled>🔍 Analyze Plant</button>
+    </div>
+
+    <!-- ✅ 2. UPDATED RESULT SECTION -->
+    <div id="result" class="result-card hidden">
+      <h2>🌱 Detection Result</h2>
+
+      <div id="loader" class="loader hidden"></div>
+
+      <p id="plantName"></p>
+      <p id="plantConfidence"></p>
+      <div id="topPredictions"></div>
+
+      <!-- ✅ NEW EXTRA INFO SECTION -->
+      <div id="extraInfo"></div>
+    </div>
+
+    <button id="cameraBtn">📸 Use Camera</button>
+<video id="camera" autoplay playsinline style="display:none;"></video>
+  </main>
+
+  <div id="progressBarContainer">
+  <div id="progressBar"></div>
+</div>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/2909/2909765.png">
+      <p>Plant Identification</p>
+    </div>
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png">
+      <p>Disease Detection</p>
+    </div>
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/427/427735.png">
+      <p>Treatment Advice</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ✅ 3. VERY IMPORTANT (JS LINK FIXED) -->
+<script src="script.js"></script>
+
+</body>
+</html>
